@@ -170,6 +170,7 @@ export default function Sorteador() {
         backdropFilter: "blur(12px)",
         position: "sticky", top: 0, zIndex: 10,
         display: "flex", alignItems: "center", justifyContent: "space-between",
+        flexWrap: "wrap", gap: 8,
       }}>
         <h1 style={{ fontSize: "1.3rem", fontWeight: 800, margin: 0 }}>
           <span style={{
@@ -178,20 +179,15 @@ export default function Sorteador() {
           }}>Sorteador</span>
           <span style={{ color: "#475569", fontWeight: 400, fontSize: "0.8rem", marginLeft: 10 }}>grupos &amp; questões</span>
         </h1>
-        <div style={{ display: "flex", gap: 20, fontSize: "0.8rem", color: "#475569" }}>
+        <div className="header-stats" style={{ display: "flex", gap: 20, fontSize: "0.8rem", color: "#475569" }}>
           <span>Grupos: <strong style={{ color: "#94a3b8" }}>{gruposRestantes.length}/{grupos.length}</strong></span>
           <span>Questões: <strong style={{ color: "#94a3b8" }}>{questoesRestantes.length}/{questoes.length}</strong></span>
         </div>
       </header>
 
-      <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 340px" }}>
+      <div className="layout-grid">
         {/* Área principal */}
-        <main style={{
-          padding: "48px",
-          display: "flex", flexDirection: "column",
-          alignItems: "center", justifyContent: "center",
-          minHeight: "calc(100vh - 57px)",
-        }}>
+        <main className="main-area">
 
           {/* INÍCIO / FIM */}
           {(fase === "inicio" || fase === "fim") && (
@@ -235,7 +231,7 @@ export default function Sorteador() {
                     color: "white", fontWeight: 700, padding: "18px 48px",
                     borderRadius: 14, border: "none", cursor: "pointer",
                     fontSize: "1.1rem", letterSpacing: "0.05em", textTransform: "uppercase",
-                    transition: "transform 0.2s",
+                    transition: "transform 0.2s", width: "100%", maxWidth: 380,
                   }}
                   onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-2px)")}
                   onMouseLeave={e => (e.currentTarget.style.transform = "translateY(0)")}
@@ -262,10 +258,9 @@ export default function Sorteador() {
               <p style={{ color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.2em", marginBottom: 20 }}>
                 Grupo sorteado
               </p>
-              <div style={{
+              <div className="card-grupo" style={{
                 background: "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(168,85,247,0.08))",
                 border: "2px solid rgba(124,58,237,0.4)",
-                borderRadius: 20, padding: "40px 60px", marginBottom: 32,
               }}>
                 <h2 style={{
                   fontSize: "clamp(3rem, 10vw, 6rem)", fontWeight: 900, margin: "0 0 24px 0",
@@ -314,10 +309,9 @@ export default function Sorteador() {
               <p style={{ color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.2em", marginBottom: 20 }}>
                 Questão para o {grupoAtual.nome}
               </p>
-              <div style={{
+              <div className="card-questao" style={{
                 background: "linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.04))",
                 border: "2px solid rgba(245,158,11,0.3)",
-                borderRadius: 20, padding: "32px 40px", marginBottom: 32, textAlign: "left",
               }}>
                 <div style={{
                   fontSize: "clamp(3rem, 8vw, 5rem)", fontWeight: 900,
@@ -362,10 +356,9 @@ export default function Sorteador() {
               <p style={{ color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.2em", marginBottom: 24 }}>
                 Resultado — {grupoAtual.nome}
               </p>
-              <div style={{
+              <div className="card-resultado" style={{
                 background: "linear-gradient(135deg, rgba(5,150,105,0.12), rgba(16,185,129,0.06))",
                 border: "2px solid rgba(16,185,129,0.35)",
-                borderRadius: 20, padding: "36px 56px", marginBottom: 32,
               }}>
                 <div style={{ color: "#6b7280", fontSize: "0.85rem", marginBottom: 6 }}>
                   Questão {questaoAtual.id}: {questaoAtual.titulo}
@@ -399,14 +392,7 @@ export default function Sorteador() {
         </main>
 
         {/* Painel lateral */}
-        <aside style={{
-          borderLeft: "1px solid #1a1a2e",
-          background: "#0d0d16",
-          padding: "24px 18px",
-          overflowY: "auto",
-          height: "calc(100vh - 57px)",
-          position: "sticky", top: "57px",
-        }}>
+        <aside className="sidebar">
           {/* Grupos */}
           <div style={{ marginBottom: 28 }}>
             <p style={{ fontSize: "0.65rem", textTransform: "uppercase", letterSpacing: "0.15em", color: "#334155", margin: "0 0 10px" }}>

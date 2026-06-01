@@ -57,3 +57,89 @@ body {
   animation: strikethrough 0.4s ease forwards;
   width: 100%;
 }
+
+/* Layout responsivo */
+.layout-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+}
+
+.main-area {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 57px);
+}
+
+.sidebar {
+  border-left: 1px solid #1a1a2e;
+  background: #0d0d16;
+  padding: 24px 18px;
+  overflow-y: auto;
+  height: calc(100vh - 57px);
+  position: sticky;
+  top: 57px;
+}
+
+.card-grupo {
+  border-radius: 20px;
+  padding: 40px 60px;
+  margin-bottom: 32px;
+}
+
+.card-questao {
+  border-radius: 20px;
+  padding: 32px 40px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.card-resultado {
+  border-radius: 20px;
+  padding: 36px 56px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-area {
+    padding: 28px 16px;
+    min-height: unset;
+  }
+
+  .sidebar {
+    height: auto;
+    position: static;
+    border-left: none;
+    border-top: 1px solid #1a1a2e;
+    padding: 20px 16px;
+  }
+
+  .card-grupo {
+    padding: 28px 20px;
+  }
+
+  .card-questao {
+    padding: 22px 18px;
+  }
+
+  .card-resultado {
+    padding: 24px 20px;
+  }
+
+  .header-inner {
+    gap: 10px !important;
+    flex-wrap: wrap;
+  }
+
+  .header-stats {
+    gap: 10px !important;
+    font-size: 0.75rem !important;
+  }
+}
